@@ -1,0 +1,196 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(13, 110, 253, 0.12), transparent 34%),
+    radial-gradient(circle at right, rgba(32, 201, 151, 0.12), transparent 28%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+h1 {
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+#pokemonList .card {
+  border-radius: 1.25rem;
+}
+
+.pokemon-image {
+  height: 260px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+}
+
+/* Simple spinner (based on lds-ring) - modified colors, size & speed */
+.spinner-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lds-ring,
+.lds-ring div {
+  box-sizing: border-box;
+}
+.lds-ring {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+  color: #0d6efd; /* Theme color for currentColor */
+}
+.lds-ring div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: 8px;
+  border: 8px solid currentColor;
+  border-radius: 50%;
+  animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  border-color: currentColor transparent transparent transparent;
+}
+.lds-ring div:nth-child(1) {
+  animation-delay: -0.45s;
+}
+.lds-ring div:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.lds-ring div:nth-child(3) {
+  animation-delay: -0.15s;
+}
+@keyframes lds-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover effect wrapper for pokemon cards */
+.hover-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-wrap img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  display: block;
+}
+
+.hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(15, 118, 110, 0.1),
+    rgba(13, 110, 253, 0.16)
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10%);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  padding: 1rem;
+  text-align: center;
+}
+
+.hover-title {
+  font-weight: 600;
+  color: #fff;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  transform: translateY(5px);
+  transition: transform 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hover-subtitle {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+}
+
+.hover-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 220px;
+}
+
+.hover-types {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.hover-stat {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.hover-type {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* modifiers when hovering */
+.hover-wrap:hover img {
+  transform: scale(1.08) translateY(-4px);
+  filter: brightness(0.9) saturate(1.05);
+}
+
+.hover-wrap:hover .hover-overlay {
+  opacity: 1;
+  transform: translateY(0%);
+  background: linear-gradient(
+    135deg,
+    rgba(15, 118, 110, 0.85),
+    rgba(13, 110, 253, 0.8)
+  );
+}
+
+.hover-wrap:hover .hover-title {
+  transform: translateY(0);
+}
+
+/* Small responsive tweak */
+@media (max-width: 576px) {
+  .lds-ring {
+    width: 56px;
+    height: 56px;
+  }
+
+  .lds-ring div {
+    width: 44px;
+    height: 44px;
+    margin: 6px;
+    border-width: 5px;
+  }
+}

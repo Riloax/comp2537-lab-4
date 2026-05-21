@@ -10,6 +10,7 @@
       integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <div class="container py-4">
@@ -21,6 +22,21 @@
       >
         Loading more Pokemon...
       </p>
+      <!-- Spinner element (hidden by default) -->
+      <div
+        id="spinner"
+        class="text-center mt-3 mb-0 d-none spinner-wrapper"
+        aria-hidden="true"
+      >
+        <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+        <p class="text-uppercase small text-primary-emphasis mb-0 fw-semibold">
+          Loading more Pokemon...
+        </p>
+      </div>
+      <!-- Load More button -->
+      <div class="text-center mt-3">
+        <button id="loadMoreBtn" class="btn btn-primary">Load More</button>
+      </div>
       <p id="endMessage" class="text-center text-secondary mt-4 mb-0 d-none">
         You reached the end of the Pokedex.
       </p>
